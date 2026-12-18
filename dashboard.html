@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<h1>Dashboard</h1>
+<div class="kacheln">
+  {% for status, n in anzahl.items() %}
+  <div class="kachel"><div class="zahl">{{ n }}</div>{{ status }}</div>
+  {% endfor %}
+  <div class="kachel {% if verspaetet %}rot{% endif %}"><div class="zahl">{{ verspaetet|length }}</div>Überfällig</div>
+  <div class="kachel"><div class="zahl">{% if schnitt is none %}-{% else %}{{ "%.1f"|format(schnitt) }}{% endif %}</div>Ø Verspätung (Tage)</div>
+</div>
+
+<h2>Überfällige Sendungen</h2>
+{% if verspaetet %}
+<table>
+  <tr><th>Referenz</th><th>Lieferant</th><th>Erwartet</th><th>Tage überfällig</th></tr>
+  {% for s in verspaetet %}
+  <tr><td><a href="{{ url_for('sendung_zeigen', sendung_id=s.id) }}">{{ s.referenz }}</a></td>
+      <td>{{ s.lieferant }}</td><td>{{ s.erwartet }}</td><td class="spaet">{{ s.tage }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="leer">Keine überfälligen Sendungen.</p>{% endif %}
+
+<h2>Ankünfte in den nächsten 14 Tagen</h2>
+{% if bald %}
+<table>
+  <tr><th>Referenz</th><th>Lieferant</th><th>Hafen</th><th>Erwartet</th></tr>
+  {% for s in bald %}
+  <tr><td><a href="{{ url_for('sendung_zeigen', sendung_id=s.id) }}">{{ s.referenz }}</a></td>
+      <td>{{ s.lieferant }}</td><td>{{ s.hafen }}</td><td>{{ s.erwartet }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="leer">Keine Ankünfte in den nächsten 14 Tagen.</p>{% endif %}
+{% endblock %}

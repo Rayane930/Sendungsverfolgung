@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<h1>Sendungen</h1>
+
+{% if lieferanten %}
+<form class="box" method="post">
+  <h3>Neue Sendung</h3>
+  <input name="referenz" placeholder="Referenz / Containernummer" required>
+  <select name="lieferant_id" required>
+    <option value="">-- Lieferant --</option>
+    {% for l in lieferanten %}<option value="{{ l.id }}">{{ l.name }}</option>{% endfor %}
+  </select>
+  <select name="reederei">
+    {% for r in reedereien %}<option>{{ r }}</option>{% endfor %}
+  </select>
+  <input name="hafen" placeholder="Zielhafen" required>
+  <label>Abfahrt <input type="date" name="abfahrt"></label>
+  <label>Erwartete Ankunft <input type="date" name="erwartet" required></label>
+  <button type="submit">Sendung anlegen</button>
+</form>
+{% else %}
+<p class="leer">Bitte zuerst einen Lieferanten anlegen.</p>
+{% endif %}
+
+<form class="box" method="get">
+  <input name="q" value="{{ q }}" placeholder="Suche (Referenz oder Lieferant)">
+  <select name="status">
+    <option value="">Alle Status</option>
+    {% for s in stati %}<option value="{{ s }}" {% if s == status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button type="submit">Filtern</button>
+</form>
+
+{% if sendungen %}
+<table>
+  <tr><th>Referenz</th><th>Lieferant</th><th>Reederei</th><th>Hafen</th><th>Erwartet</th><th>Status</th></tr>
+  {% for s in sendungen %}
+  <tr>
+    <td><a href="{{ url_for('sendung_zeigen', sendung_id=s.id) }}">{{ s.referenz }}</a></td>
+    <td>{{ s.lieferant }}</td><td>{{ s.reederei }}</td><td>{{ s.hafen }}</td>
+    <td>{{ s.erwartet }}{% if s.verspaetung > 0 %} <span class="spaet">(+{{ s.verspaetung }} Tage)</span>{% endif %}</td>
+    <td><span class="abzeichen {{ s.status }}">{{ s.status }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}<p class="leer">Keine Sendungen gefunden.</p>{% endif %}
+{% endblock %}

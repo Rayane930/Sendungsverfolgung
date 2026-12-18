@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<h1>Lieferanten</h1>
+<form class="box" method="post">
+  <input name="name" placeholder="Name" required>
+  <input name="land" placeholder="Land" required>
+  <button type="submit">Lieferant anlegen</button>
+</form>
+{% if lieferanten %}
+<table>
+  <tr><th>Name</th><th>Land</th><th>Sendungen</th></tr>
+  {% for l in lieferanten %}
+  <tr><td>{{ l.name }}</td><td>{{ l.land }}</td><td>{{ l.anzahl }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}<p class="leer">Noch keine Lieferanten vorhanden.</p>{% endif %}
+{% endblock %}

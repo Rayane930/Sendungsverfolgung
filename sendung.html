@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block inhalt %}
+<h1>Sendung {{ sendung.referenz }}</h1>
+<p><span class="abzeichen {{ sendung.status }}">{{ sendung.status }}</span>
+   &nbsp;<strong>{{ info }}</strong></p>
+<table>
+  <tr><th>Lieferant</th><td>{{ sendung.lieferant }} ({{ sendung.land }})</td></tr>
+  <tr><th>Reederei</th><td>{{ sendung.reederei }}</td></tr>
+  <tr><th>Zielhafen</th><td>{{ sendung.hafen }}</td></tr>
+  <tr><th>Abfahrt</th><td>{{ sendung.abfahrt or "-" }}</td></tr>
+  <tr><th>Erwartete Ankunft</th><td>{{ sendung.erwartet }}</td></tr>
+  <tr><th>Tatsächliche Ankunft</th><td>{{ sendung.angekommen or "-" }}</td></tr>
+</table>
+
+<form class="box" method="post" action="{{ url_for('status_aendern', sendung_id=sendung.id) }}">
+  <select name="status">
+    {% for s in stati %}<option {% if s == sendung.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+  </select>
+  <button type="submit">Status ändern</button>
+</form>
+
+<form method="post" action="{{ url_for('sendung_loeschen', sendung_id=sendung.id) }}"
+      onsubmit="return confirm('Diese Sendung wirklich löschen?');">
+  <button class="gefahr" type="submit">Sendung löschen</button>
+</form>
+<p><a href="{{ url_for('sendungen') }}">Zurück zur Liste</a></p>
+{% endblock %}

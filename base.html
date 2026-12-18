@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sendungsverfolgung</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; color: #222; }
+    nav { background: #1f3a5f; padding: 12px 24px; }
+    nav a { color: #fff; text-decoration: none; margin-right: 20px; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    main { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+    h1 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; background: #fff; margin: 12px 0 24px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #ddd; text-align: left; }
+    th { background: #e8edf3; }
+    form.box { background: #fff; padding: 16px; border-radius: 6px; margin-bottom: 16px; }
+    input, select { padding: 7px; margin: 4px 6px 4px 0; }
+    button { padding: 8px 16px; background: #1f3a5f; color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+    button:hover { background: #2c5282; }
+    button.gefahr { background: #b02a37; }
+    .meldung { padding: 10px 14px; border-radius: 4px; margin-bottom: 12px; }
+    .ok { background: #d4edda; color: #155724; }
+    .fehler { background: #f8d7da; color: #721c24; }
+    .leer { color: #777; }
+    .kacheln { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .kachel { background: #fff; padding: 14px; border-radius: 6px; border-left: 5px solid #1f3a5f; }
+    .kachel .zahl { font-size: 2rem; font-weight: bold; }
+    .kachel.rot { border-left-color: #b02a37; }
+    .kachel.rot .zahl { color: #b02a37; }
+    .abzeichen { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 0.85rem; background: #e8edf3; }
+    .abzeichen.Geliefert { background: #d4edda; color: #155724; }
+    .abzeichen.Unterwegs { background: #dbe9ff; color: #1b4b8f; }
+    .abzeichen.Im.Hafen { background: #fff3cd; color: #7a5d00; }
+    .spaet { color: #b02a37; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('sendungen') }}">Sendungen</a>
+    <a href="{{ url_for('lieferanten') }}">Lieferanten</a>
+  </nav>
+  <main>
+    {% with meldungen = get_flashed_messages(with_categories=true) %}
+      {% for kategorie, text in meldungen %}
+        <div class="meldung {{ kategorie }}">{{ text }}</div>
+      {% endfor %}
+    {% endwith %}
+    {% block inhalt %}{% endblock %}
+  </main>
+</body>
+</html>
